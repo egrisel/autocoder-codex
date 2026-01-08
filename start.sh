@@ -7,40 +7,42 @@ echo "  Autonomous Coding Agent"
 echo "========================================"
 echo ""
 
-# Check if Claude CLI is installed
-if ! command -v claude &> /dev/null; then
-    echo "[ERROR] Claude CLI not found"
+# Check if Codex CLI is installed
+if ! command -v codex &> /dev/null; then
+    echo "[ERROR] Codex CLI not found"
     echo ""
-    echo "Please install Claude CLI first:"
-    echo "  curl -fsSL https://claude.ai/install.sh | bash"
+    echo "Please install Codex CLI first:"
+    echo "  https://platform.openai.com/docs/codex/cli"
     echo ""
     echo "Then run this script again."
     exit 1
 fi
 
-echo "[OK] Claude CLI found"
+echo "[OK] Codex CLI found"
 
 # Check if user has credentials
-CLAUDE_CREDS="$HOME/.claude/.credentials.json"
-if [ -f "$CLAUDE_CREDS" ]; then
-    echo "[OK] Claude credentials found"
+CODEX_CREDS="$HOME/.codex/.credentials.json"
+if [ -f "$CODEX_CREDS" ]; then
+    echo "[OK] Codex credentials found"
+elif [ -n "$OPENAI_API_KEY" ]; then
+    echo "[OK] OPENAI_API_KEY found"
 else
-    echo "[!] Not authenticated with Claude"
+    echo "[!] Not authenticated with Codex"
     echo ""
-    echo "You need to run 'claude login' to authenticate."
-    echo "This will open a browser window to sign in."
+    echo "Set OPENAI_API_KEY or run 'codex login' to authenticate."
+    echo "Codex CLI will open a browser window to sign in."
     echo ""
-    read -p "Would you like to run 'claude login' now? (y/n): " LOGIN_CHOICE
+    read -p "Would you like to run 'codex login' now? (y/n): " LOGIN_CHOICE
 
     if [[ "$LOGIN_CHOICE" =~ ^[Yy]$ ]]; then
         echo ""
-        echo "Running 'claude login'..."
+        echo "Running 'codex login'..."
         echo "Complete the login in your browser, then return here."
         echo ""
-        claude login
+        codex login
 
         # Check if login succeeded
-        if [ -f "$CLAUDE_CREDS" ]; then
+        if [ -f "$CODEX_CREDS" ] || [ -n "$OPENAI_API_KEY" ]; then
             echo ""
             echo "[OK] Login successful!"
         else
@@ -51,7 +53,7 @@ else
         fi
     else
         echo ""
-        echo "Please run 'claude login' manually, then try again."
+        echo "Please set OPENAI_API_KEY or run 'codex login' manually, then try again."
         exit 1
     fi
 fi

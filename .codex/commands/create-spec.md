@@ -457,7 +457,7 @@ Create a new file using this XML structure:
 **Output path:** `$ARGUMENTS/prompts/initializer_prompt.md`
 
 If the output directory has an existing `initializer_prompt.md`, read it and update the feature count.
-If not, copy from `.claude/templates/initializer_prompt.template.md` first, then update.
+If not, copy from `.codex/templates/initializer_prompt.template.md` first, then update.
 
 **CRITICAL: You MUST update the feature count placeholder:**
 

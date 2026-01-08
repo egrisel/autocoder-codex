@@ -7,13 +7,13 @@ echo   Autonomous Coding Agent
 echo ========================================
 echo.
 
-REM Check if Claude CLI is installed
-where claude >nul 2>nul
+REM Check if Codex CLI is installed
+where codex >nul 2>nul
 if %errorlevel% neq 0 (
-    echo [ERROR] Claude CLI not found
+    echo [ERROR] Codex CLI not found
     echo.
-    echo Please install Claude CLI first:
-    echo   https://claude.ai/download
+    echo Please install Codex CLI first:
+    echo   https://platform.openai.com/docs/codex/cli
     echo.
     echo Then run this script again.
     echo.
@@ -21,32 +21,37 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-echo [OK] Claude CLI found
+echo [OK] Codex CLI found
 
-REM Check if user has credentials (check for ~/.claude/.credentials.json)
-set "CLAUDE_CREDS=%USERPROFILE%\.claude\.credentials.json"
-if exist "%CLAUDE_CREDS%" (
-    echo [OK] Claude credentials found
+REM Check if user has credentials (check for ~/.codex/.credentials.json or OPENAI_API_KEY)
+set "CODEX_CREDS=%USERPROFILE%\.codex\.credentials.json"
+if exist "%CODEX_CREDS%" (
+    echo [OK] Codex credentials found
+    goto :setup_venv
+)
+
+if not "%OPENAI_API_KEY%"=="" (
+    echo [OK] OPENAI_API_KEY found
     goto :setup_venv
 )
 
 REM No credentials - prompt user to login
-echo [!] Not authenticated with Claude
+echo [!] Not authenticated with Codex
 echo.
-echo You need to run 'claude login' to authenticate.
-echo This will open a browser window to sign in.
+echo Set OPENAI_API_KEY or run 'codex login' to authenticate.
+echo Codex CLI will open a browser window to sign in.
 echo.
-set /p "LOGIN_CHOICE=Would you like to run 'claude login' now? (y/n): "
+set /p "LOGIN_CHOICE=Would you like to run 'codex login' now? (y/n): "
 
 if /i "%LOGIN_CHOICE%"=="y" (
     echo.
-    echo Running 'claude login'...
+    echo Running 'codex login'...
     echo Complete the login in your browser, then return here.
     echo.
-    call claude login
+    call codex login
 
     REM Check if login succeeded
-    if exist "%CLAUDE_CREDS%" (
+    if exist "%CODEX_CREDS%" (
         echo.
         echo [OK] Login successful!
         goto :setup_venv
@@ -59,7 +64,7 @@ if /i "%LOGIN_CHOICE%"=="y" (
     )
 ) else (
     echo.
-    echo Please run 'claude login' manually, then try again.
+    echo Please set OPENAI_API_KEY or run 'codex login' manually, then try again.
     pause
     exit /b 1
 )

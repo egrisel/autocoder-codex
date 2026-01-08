@@ -247,7 +247,7 @@ class AgentProcessManager:
 
         try:
             # Start subprocess with piped stdout/stderr
-            # Use project_dir as cwd so Claude SDK sandbox allows access to project files
+            # Use project_dir as cwd so the SDK sandbox allows access to project files
             self.process = subprocess.Popen(
                 cmd,
                 stdout=subprocess.PIPE,

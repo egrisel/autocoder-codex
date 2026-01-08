@@ -29,7 +29,7 @@ export function useCreateProject() {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: ({ name, path, specMethod }: { name: string; path: string; specMethod?: 'claude' | 'manual' }) =>
+    mutationFn: ({ name, path, specMethod }: { name: string; path: string; specMethod?: 'codex' | 'manual' }) =>
       api.createProject(name, path, specMethod),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['projects'] })

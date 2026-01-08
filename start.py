@@ -4,7 +4,7 @@ Simple CLI launcher for the Autonomous Coding Agent.
 Provides an interactive menu to create new projects or continue existing ones.
 
 Supports two paths for new projects:
-1. Claude path: Use /create-spec to generate spec interactively
+1. Codex path: Use /create-spec to generate spec interactively
 2. Manual path: Edit template files directly, then continue
 """
 
@@ -200,7 +200,7 @@ def ensure_project_scaffolded(project_name: str, project_dir: Path) -> Path:
 
 def run_spec_creation(project_dir: Path) -> bool:
     """
-    Run Claude Code with /create-spec command to create project specification.
+    Run Codex CLI with /create-spec command to create project specification.
 
     The project path is passed as an argument so create-spec knows where to write files.
     """
@@ -209,16 +209,16 @@ def run_spec_creation(project_dir: Path) -> bool:
     print("=" * 50)
     print(f"\nProject directory: {project_dir}")
     print(f"Prompts will be saved to: {get_project_prompts_dir(project_dir)}")
-    print("\nLaunching Claude Code for interactive spec creation...")
+    print("\nLaunching Codex CLI for interactive spec creation...")
     print("Answer the questions to define your project.")
-    print("When done, Claude will generate the spec files.")
-    print("Exit Claude Code (Ctrl+C or /exit) when finished.\n")
+    print("When done, Codex will generate the spec files.")
+    print("Exit Codex CLI (Ctrl+C or /exit) when finished.\n")
 
     try:
-        # Launch Claude Code with /create-spec command
+        # Launch Codex CLI with /create-spec command
         # Project path included in command string so it populates $ARGUMENTS
         subprocess.run(
-            ["claude", f"/create-spec {project_dir}"],
+            ["codex", f"/create-spec {project_dir}"],
             check=False,  # Don't raise on non-zero exit
             cwd=str(Path(__file__).parent)  # Run from project root
         )
@@ -235,9 +235,9 @@ def run_spec_creation(project_dir: Path) -> bool:
             return False
 
     except FileNotFoundError:
-        print("\nError: 'claude' command not found.")
-        print("Make sure Claude Code CLI is installed:")
-        print("  npm install -g @anthropic-ai/claude-code")
+        print("\nError: 'codex' command not found.")
+        print("Make sure Codex CLI is installed:")
+        print("  https://platform.openai.com/docs/codex/cli")
         return False
     except KeyboardInterrupt:
         print("\n\nSpec creation cancelled.")
@@ -284,12 +284,12 @@ def run_manual_spec_flow(project_dir: Path) -> bool:
 
 
 def ask_spec_creation_choice() -> str | None:
-    """Ask user whether to create spec with Claude or manually."""
+    """Ask user whether to create spec with Codex or manually."""
     print("\n" + "-" * 40)
     print("  Specification Setup")
     print("-" * 40)
     print("\nHow would you like to define your project?")
-    print("\n[1] Create spec with Claude (recommended)")
+    print("\n[1] Create spec with Codex (recommended)")
     print("    Interactive conversation to define your project")
     print("\n[2] Edit templates manually")
     print("    Edit the template files directly in your editor")
@@ -309,8 +309,8 @@ def create_new_project_flow() -> tuple[str, Path] | None:
 
     1. Get project name and path
     2. Create project directory and scaffold prompts
-    3. Ask: Claude or Manual?
-    4. If Claude: Run /create-spec with project path
+    3. Ask: Codex or Manual?
+    4. If Codex: Run /create-spec with project path
     5. If Manual: Show paths, wait for Enter
     6. Return (name, path) tuple if successful
     """
@@ -329,7 +329,7 @@ def create_new_project_flow() -> tuple[str, Path] | None:
     if choice == 'b':
         return None
     elif choice == '1':
-        # Create spec with Claude
+        # Create spec with Codex
         success = run_spec_creation(project_dir)
         if not success:
             print("\nYou can try again later or edit the templates manually.")

@@ -100,7 +100,7 @@ export interface AgentActionResponse {
 
 // Setup types
 export interface SetupStatus {
-  claude_cli: boolean
+  codex_cli: boolean
   credentials: boolean
   node: boolean
   npm: boolean
