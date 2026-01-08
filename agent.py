@@ -14,7 +14,7 @@ from typing import Optional
 from claude_agent_sdk import ClaudeSDKClient
 
 # Fix Windows console encoding for Unicode characters (emoji, etc.)
-# Without this, print() crashes when Claude outputs emoji like ✅
+# Without this, print() crashes when Codex outputs emoji like ✅
 if sys.platform == "win32":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
@@ -38,10 +38,10 @@ async def run_agent_session(
     project_dir: Path,
 ) -> tuple[str, str]:
     """
-    Run a single agent session using Claude Agent SDK.
+    Run a single agent session using the agent SDK.
 
     Args:
-        client: Claude SDK client
+        client: SDK client
         message: The prompt to send
         project_dir: Project directory path
 
@@ -50,7 +50,7 @@ async def run_agent_session(
         - "continue" if agent should continue working
         - "error" if an error occurred
     """
-    print("Sending prompt to Claude Agent SDK...\n")
+    print("Sending prompt to Codex CLI...\n")
 
     try:
         # Send the query
@@ -117,7 +117,7 @@ async def run_autonomous_agent(
 
     Args:
         project_dir: Directory for the project
-        model: Claude model to use
+        model: Codex model to use
         max_iterations: Maximum number of iterations (None for unlimited)
         yolo_mode: If True, skip browser testing and use YOLO prompt
     """

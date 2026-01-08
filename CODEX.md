@@ -1,10 +1,10 @@
-# CLAUDE.md
+# CODEX.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Codex CLI when working with code in this repository.
 
 ## Project Overview
 
-This is an autonomous coding agent system with a React-based UI. It uses the Claude Agent SDK to build complete applications over multiple sessions using a two-agent pattern:
+This is an autonomous coding agent system with a React-based UI. It uses the agent SDK with Codex CLI to build complete applications over multiple sessions using a two-agent pattern:
 
 1. **Initializer Agent** - First session reads an app spec and creates features in a SQLite database
 2. **Coding Agent** - Subsequent sessions implement features one by one, marking them as passing
@@ -89,8 +89,8 @@ npm run lint     # Run ESLint
 
 - `start.py` - CLI launcher with project creation/selection menu
 - `autonomous_agent_demo.py` - Entry point for running the agent
-- `agent.py` - Agent session loop using Claude Agent SDK
-- `client.py` - ClaudeSDKClient configuration with security hooks and MCP servers
+- `agent.py` - Agent session loop using the agent SDK
+- `client.py` - SDK client configuration with security hooks and MCP servers
 - `security.py` - Bash command allowlist validation (ALLOWED_COMMANDS whitelist)
 - `prompts.py` - Prompt template loading with project-specific fallback
 - `progress.py` - Progress tracking, database queries, webhook notifications
@@ -158,23 +158,23 @@ Defense-in-depth approach configured in `client.py`:
 2. Filesystem restricted to project directory only
 3. Bash commands validated against `ALLOWED_COMMANDS` in `security.py`
 
-## Claude Code Integration
+## Codex CLI Integration
 
-- `.claude/commands/create-spec.md` - `/create-spec` slash command for interactive spec creation
-- `.claude/skills/frontend-design/SKILL.md` - Skill for distinctive UI design
-- `.claude/templates/` - Prompt templates copied to new projects
+- `.codex/commands/create-spec.md` - `/create-spec` slash command for interactive spec creation
+- `.codex/skills/frontend-design/SKILL.md` - Skill for distinctive UI design
+- `.codex/templates/` - Prompt templates copied to new projects
 
 ## Key Patterns
 
 ### Prompt Loading Fallback Chain
 
 1. Project-specific: `{project_dir}/prompts/{name}.md`
-2. Base template: `.claude/templates/{name}.template.md`
+2. Base template: `.codex/templates/{name}.template.md`
 
 ### Agent Session Flow
 
 1. Check if `features.db` has features (determines initializer vs coding agent)
-2. Create ClaudeSDKClient with security settings
+2. Create SDK client with security settings
 3. Send prompt and stream response
 4. Auto-continue with 3-second delay between sessions
 

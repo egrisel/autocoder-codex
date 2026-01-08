@@ -19,7 +19,7 @@ class ProjectCreate(BaseModel):
     """Request schema for creating a new project."""
     name: str = Field(..., min_length=1, max_length=50, pattern=r'^[a-zA-Z0-9_-]+$')
     path: str = Field(..., min_length=1, description="Absolute path to project directory")
-    spec_method: Literal["claude", "manual"] = "claude"
+    spec_method: Literal["codex", "manual"] = "codex"
 
 
 class ProjectStats(BaseModel):
@@ -126,7 +126,7 @@ class AgentActionResponse(BaseModel):
 
 class SetupStatus(BaseModel):
     """System setup status."""
-    claude_cli: bool
+    codex_cli: bool
     credentials: bool
     node: bool
     npm: bool

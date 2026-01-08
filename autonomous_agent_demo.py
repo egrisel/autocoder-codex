@@ -3,7 +3,7 @@
 Autonomous Coding Agent Demo
 ============================
 
-A minimal harness demonstrating long-running autonomous coding with Claude.
+A minimal harness demonstrating long-running autonomous coding with Codex.
 This script implements the two-agent pattern (initializer + coding agent) and
 incorporates all the strategies from the long-running agents guide.
 
@@ -35,8 +35,7 @@ from agent import run_autonomous_agent
 from registry import get_project_path
 
 # Configuration
-# DEFAULT_MODEL = "claude-sonnet-4-5-20250929"
-DEFAULT_MODEL = "claude-opus-4-5-20251101"
+DEFAULT_MODEL = "gpt-4.1"
 
 
 def parse_args() -> argparse.Namespace:
@@ -53,7 +52,7 @@ Examples:
   python autonomous_agent_demo.py --project-dir my-app
 
   # Use a specific model
-  python autonomous_agent_demo.py --project-dir my-app --model claude-sonnet-4-5-20250929
+  python autonomous_agent_demo.py --project-dir my-app --model gpt-4.1-mini
 
   # Limit iterations for testing
   python autonomous_agent_demo.py --project-dir my-app --max-iterations 5
@@ -62,8 +61,8 @@ Examples:
   python autonomous_agent_demo.py --project-dir my-app --yolo
 
 Authentication:
-  Uses Claude CLI credentials from ~/.claude/.credentials.json
-  Run 'claude login' to authenticate (handled by start.bat/start.sh)
+  Uses Codex CLI credentials or OPENAI_API_KEY
+  Run 'codex login' to authenticate (handled by start.bat/start.sh)
         """,
     )
 
@@ -85,7 +84,7 @@ Authentication:
         "--model",
         type=str,
         default=DEFAULT_MODEL,
-        help=f"Claude model to use (default: {DEFAULT_MODEL})",
+        help=f"Codex model to use (default: {DEFAULT_MODEL})",
     )
 
     parser.add_argument(
@@ -103,7 +102,7 @@ def main() -> None:
     args = parse_args()
 
     # Note: Authentication is handled by start.bat/start.sh before this script runs.
-    # The Claude SDK auto-detects credentials from ~/.claude/.credentials.json
+    # The SDK auto-detects Codex CLI credentials or OPENAI_API_KEY
 
     # Resolve project directory:
     # 1. If absolute path, use as-is

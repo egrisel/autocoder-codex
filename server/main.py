@@ -6,6 +6,7 @@ Main entry point for the Autonomous Coding UI server.
 Provides REST API, WebSocket, and static file serving.
 """
 
+import os
 import shutil
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -117,19 +118,19 @@ async def health_check():
 @app.get("/api/setup/status", response_model=SetupStatus)
 async def setup_status():
     """Check system setup status."""
-    # Check for Claude CLI
-    claude_cli = shutil.which("claude") is not None
+    # Check for Codex CLI
+    codex_cli = shutil.which("codex") is not None
 
     # Check for credentials file
-    credentials_path = Path.home() / ".claude" / ".credentials.json"
-    credentials = credentials_path.exists()
+    credentials_path = Path.home() / ".codex" / ".credentials.json"
+    credentials = credentials_path.exists() or bool(os.getenv("OPENAI_API_KEY"))
 
     # Check for Node.js and npm
     node = shutil.which("node") is not None
     npm = shutil.which("npm") is not None
 
     return SetupStatus(
-        claude_cli=claude_cli,
+        codex_cli=codex_cli,
         credentials=credentials,
         node=node,
         npm=npm,

@@ -11,7 +11,7 @@ export function SetupWizard({ onComplete }: SetupWizardProps) {
   const { data: health, error: healthError } = useHealthCheck()
 
   const isApiHealthy = health?.status === 'healthy' && !healthError
-  const isReady = isApiHealthy && setupStatus?.claude_cli && setupStatus?.credentials
+  const isReady = isApiHealthy && setupStatus?.codex_cli && setupStatus?.credentials
 
   // Memoize the completion check to avoid infinite loops
   const checkAndComplete = useCallback(() => {
@@ -43,26 +43,26 @@ export function SetupWizard({ onComplete }: SetupWizardProps) {
             status={healthError ? 'error' : isApiHealthy ? 'success' : 'loading'}
           />
 
-          {/* Claude CLI */}
+          {/* Codex CLI */}
           <SetupItem
-            label="Claude CLI"
-            description="Claude Code CLI is installed"
+            label="Codex CLI"
+            description="Codex CLI is installed"
             status={
               setupLoading
                 ? 'loading'
                 : setupError
                 ? 'error'
-                : setupStatus?.claude_cli
+                : setupStatus?.codex_cli
                 ? 'success'
                 : 'error'
             }
-            helpLink="https://docs.anthropic.com/claude/claude-code"
-            helpText="Install Claude Code"
+            helpLink="https://platform.openai.com/docs/codex/cli"
+            helpText="Install Codex CLI"
           />
 
           {/* Credentials */}
           <SetupItem
-            label="Anthropic Credentials"
+            label="OpenAI Credentials"
             description="API credentials are configured"
             status={
               setupLoading
@@ -73,7 +73,7 @@ export function SetupWizard({ onComplete }: SetupWizardProps) {
                 ? 'success'
                 : 'error'
             }
-            helpLink="https://console.anthropic.com/account/keys"
+            helpLink="https://platform.openai.com/api-keys"
             helpText="Get API Key"
           />
 

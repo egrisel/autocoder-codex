@@ -1,8 +1,8 @@
 """
-Claude SDK Client Configuration
-===============================
+Agent SDK Client Configuration
+==============================
 
-Functions for creating and configuring the Claude Agent SDK client.
+Functions for creating and configuring the agent SDK client.
 """
 
 import json
@@ -75,11 +75,11 @@ BUILTIN_TOOLS = [
 
 def create_client(project_dir: Path, model: str, yolo_mode: bool = False):
     """
-    Create a Claude Agent SDK client with multi-layered security.
+    Create an agent SDK client with multi-layered security.
 
     Args:
         project_dir: Directory for the project
-        model: Claude model to use
+        model: Codex model to use
         yolo_mode: If True, skip Playwright MCP server for rapid prototyping
 
     Returns:
@@ -92,7 +92,7 @@ def create_client(project_dir: Path, model: str, yolo_mode: bool = False):
        (see security.py for ALLOWED_COMMANDS)
 
     Note: Authentication is handled by start.bat/start.sh before this runs.
-    The Claude SDK auto-detects credentials from ~/.claude/.credentials.json
+    The SDK auto-detects Codex CLI credentials or OPENAI_API_KEY
     """
     # Build allowed tools list based on mode
     # In YOLO mode, exclude Playwright tools for faster prototyping
@@ -136,7 +136,7 @@ def create_client(project_dir: Path, model: str, yolo_mode: bool = False):
     project_dir.mkdir(parents=True, exist_ok=True)
 
     # Write settings to a file in the project directory
-    settings_file = project_dir / ".claude_settings.json"
+    settings_file = project_dir / ".codex_settings.json"
     with open(settings_file, "w") as f:
         json.dump(security_settings, f, indent=2)
 
@@ -148,15 +148,15 @@ def create_client(project_dir: Path, model: str, yolo_mode: bool = False):
         print("   - MCP servers: features (database) - YOLO MODE (no Playwright)")
     else:
         print("   - MCP servers: playwright (browser), features (database)")
-    print("   - Project settings enabled (skills, commands, CLAUDE.md)")
+    print("   - Project settings enabled (skills, commands, CODEX.md)")
     print()
 
-    # Use system Claude CLI instead of bundled one (avoids Bun runtime crash on Windows)
-    system_cli = shutil.which("claude")
+    # Use system Codex CLI instead of bundled one (avoids Bun runtime crash on Windows)
+    system_cli = shutil.which("codex")
     if system_cli:
         print(f"   - Using system CLI: {system_cli}")
     else:
-        print("   - Warning: System Claude CLI not found, using bundled CLI")
+        print("   - Warning: System Codex CLI not found, using bundled CLI")
 
     # Build MCP servers config - features is always included, playwright only in standard mode
     mcp_servers = {
@@ -184,7 +184,7 @@ def create_client(project_dir: Path, model: str, yolo_mode: bool = False):
             model=model,
             cli_path=system_cli,  # Use system CLI to avoid bundled Bun crash (exit code 3)
             system_prompt="You are an expert full-stack developer building a production-quality web application.",
-            setting_sources=["project"],  # Enable skills, commands, and CLAUDE.md from project dir
+            setting_sources=["project"],  # Enable skills, commands, and CODEX.md from project dir
             max_buffer_size=10 * 1024 * 1024,  # 10MB for large Playwright screenshots
             allowed_tools=allowed_tools,
             mcp_servers=mcp_servers,
